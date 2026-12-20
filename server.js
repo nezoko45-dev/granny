@@ -61,6 +61,14 @@ function grannyClearSegment(x,z,dx,dz,length){
   }
   return true;
 }
+function moveToward(x,z,tx,tz,speed){
+  const dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);
+  if(d<.001)return;
+  const step=Math.min(speed*TICK_MS/1000,d),nx=x+dx/d*step,nz=z+dz/d*step;
+  if(!collides(nx,nz,.55)){granny.x=nx;granny.z=nz;return}
+  if(!collides(nx,z,.55))granny.x=nx;
+  else if(!collides(x,nz,.55))granny.z=nz;
+}
 function movePerlin(tx,tz,speed){
   const dx=tx-granny.x,dz=tz-granny.z,dist=Math.hypot(dx,dz);
   if(dist<.001)return;
